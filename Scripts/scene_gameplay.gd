@@ -54,6 +54,8 @@ var scenes_ennemis = {
 	"goblin_3": preload("res://Objets/goblin_3.tscn"),
 	"vampire_3": preload("res://Objets/vampire_3.tscn"),
 	"lizardman_1": preload("res://Objets/lizardman_1.tscn"),
+	"lizardman_2": preload("res://Objets/lizardman_2.tscn"),
+	"lizardman_3": preload("res://Objets/lizardman_3.tscn"),
 	# "slime_1": preload("res://Objets/slime_1.tscn"),
 }
 
@@ -205,6 +207,8 @@ func _ready() -> void:
 	lst_ennemy.append( create_ennemi("goblin_3", "area_goblin_3", Vector2(1750, -400)))
 	lst_ennemy.append( create_ennemi("vampire_3", "area_vampire_3", Vector2(2000, -400)))
 	lst_ennemy.append( create_ennemi("lizardman_1", "area_lizardman_1", Vector2(2300, -400)))
+	lst_ennemy.append( create_ennemi("lizardman_2", "area_lizardman_2", Vector2(2600, -400)))
+	lst_ennemy.append( create_ennemi("lizardman_3", "area_lizardman_3", Vector2(2900, -400)))
 	#Bon la creation dynamique à l'air de marcher, maintenant la prochaine fois faut que je code le système de suppression d'objet avec la recommandation de claude car faut le retirer de la liste avec la methode que je connait plus il faut faire un queuefree() pour retirer l'objet du jeu c'est une double suppression a faire 
 	
 	
