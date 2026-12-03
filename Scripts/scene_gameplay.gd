@@ -282,24 +282,24 @@ func gestion_collide_heros(delta: float, pH_A_D_x, pH_A_D_y, pH_A_L_x, pH_A_L_y,
 						if (hero.img[pHeroCurrent].position.x + pH_A_D_x) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x - ennemy.HAUT_X_NEGATIF and (hero.img[pHeroCurrent].position.x + pH_A_D_x) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x + ennemy.HAUT_X_POSITIF and (hero.img[pHeroCurrent].position.y + pH_A_D_y) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y - ennemy.HAUT_Y_NEGATIF and (hero.img[pHeroCurrent].position.y + pH_A_D_y) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y + ennemy.HAUT_Y_POSITIF :
 							if hero.img[pHeroCurrent].Animated.animation == "idle_down" or hero.img[pHeroCurrent].Animated.animation == "walk_down" or hero.img[pHeroCurrent].Animated.animation == "run_down" or hero.img[pHeroCurrent].Animated.animation == "attack_down" or hero.img[pHeroCurrent].Animated.animation == "dash" or hero.img[pHeroCurrent].Animated.animation == "sort_down": 
 								print("COTER HAUT !:! je touche le slime")
-								ennemy.nb_stat_vie -= DataSave.hero.attaque
+								ennemy.nb_stat_vie -= (DataSave.hero.attaque + DataSave.addStatAttaque) - ennemy.nb_stat_defense
 								#Faut mettre -10 dans les conditions superieur ou egal pour le x et y et sur le inferieur ne rien soustraire de plus car c'est sur quand on verifie la partie superieur ou egal ou la il a un decalage chelou 
 								#SI TU AS OUBLIER REGARDE LA CONSOLE AVEC LES PRINT EN GROS LE GLOBAL POSITION CEST COMME LE HERO DONC SA SERT A RIEN ET FAUT FAIRE HERO NORMAL PLUS LE DECALAGE DE LA POSITION LOCAL DU COLLIDE ET PAS DE AREA 
 						
 						if (hero.img[pHeroCurrent].position.x + pH_A_L_x) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x - ennemy.DROIT_X_NEGATIF and (hero.img[pHeroCurrent].position.x + pH_A_L_x) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x + ennemy.DROIT_X_POSITIF and (hero.img[pHeroCurrent].position.y + pH_A_L_y) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y - ennemy.DROIT_Y_NEGATIF and (hero.img[pHeroCurrent].position.y + pH_A_L_y) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y + ennemy.DROIT_Y_POSITIF :
 							if hero.img[pHeroCurrent].Animated.animation == "idle_left" or hero.img[pHeroCurrent].Animated.animation == "walk_left" or hero.img[pHeroCurrent].Animated.animation == "run_left" or hero.img[pHeroCurrent].Animated.animation == "attack_left" or hero.img[pHeroCurrent].Animated.animation == "dash" or hero.img[pHeroCurrent].Animated.animation == "sort_left":
 								print("COTER DROIT !:! test sur la position du petit variable : ", pH_A_L_x)
-								ennemy.nb_stat_vie -= DataSave.hero.attaque
+								ennemy.nb_stat_vie -= (DataSave.hero.attaque + DataSave.addStatAttaque) - ennemy.nb_stat_defense
 						
 						if (hero.img[pHeroCurrent].position.x + pH_A_U_x) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x - ennemy.BAS_X_NEGATIF and (hero.img[pHeroCurrent].position.x + pH_A_U_x) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x + ennemy.BAS_X_POSITIF and (hero.img[pHeroCurrent].position.y + pH_A_U_y) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y - ennemy.BAS_Y_NEGATIF and (hero.img[pHeroCurrent].position.y + pH_A_U_y) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y + ennemy.BAS_Y_POSITIF :
 							if hero.img[pHeroCurrent].Animated.animation == "idle_up" or hero.img[pHeroCurrent].Animated.animation == "walk_up" or hero.img[pHeroCurrent].Animated.animation == "run_up" or hero.img[pHeroCurrent].Animated.animation == "attack_up" or hero.img[pHeroCurrent].Animated.animation == "dash" or hero.img[pHeroCurrent].Animated.animation == "sort_up":
 								print("COTER BAS !:! test sur la position du petit variable : ", pH_A_U_x)
-								ennemy.nb_stat_vie -= DataSave.hero.attaque
+								ennemy.nb_stat_vie -= (DataSave.hero.attaque + DataSave.addStatAttaque) - ennemy.nb_stat_defense
 						
 						if (hero.img[pHeroCurrent].position.x + pH_A_R_x) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x - ennemy.GAUCHE_X_NEGATIF and (hero.img[pHeroCurrent].position.x + pH_A_R_x) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.x + ennemy.GAUCHE_X_POSITIF and (hero.img[pHeroCurrent].position.y + pH_A_R_y) >= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y - ennemy.GAUCHE_Y_NEGATIF and (hero.img[pHeroCurrent].position.y + pH_A_R_y) <= lst_ennemy[e].get_node_or_null(ennemy.area).global_position.y + ennemy.GAUCHE_Y_POSITIF :
 							if hero.img[pHeroCurrent].Animated.animation == "idle_right" or hero.img[pHeroCurrent].Animated.animation == "walk_right" or hero.img[pHeroCurrent].Animated.animation == "run_right" or hero.img[pHeroCurrent].Animated.animation == "attack_right" or hero.img[pHeroCurrent].Animated.animation == "dash" or hero.img[pHeroCurrent].Animated.animation == "sort_right":
 								print("COTER GAUCHE !:! test sur la position du petit variable : ", pH_A_R_x)
-								ennemy.nb_stat_vie -= DataSave.hero.attaque
+								ennemy.nb_stat_vie -= (DataSave.hero.attaque + DataSave.addStatAttaque) - ennemy.nb_stat_defense
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
