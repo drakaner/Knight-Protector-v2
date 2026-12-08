@@ -151,6 +151,9 @@ var gui_txt_stat_endurance
 var gui_txt_stat_regeneEndurance
 var gui_txt_stat_attaque
 var gui_txt_stat_defense
+var gui_txt_stat_xp
+var gui_txt_stat_xpMax
+var gui_txt_stat_lvl
 
 
 var interrupteur_Bague = [] 
@@ -1083,7 +1086,7 @@ func _maj_stat_hero():
 	childStatVie.text = "Vie : " + str(DataSave.hero.vie + DataSave.addStatVie) + "/" + str(DataSave.hero.vieMax + DataSave.addStatVie)
 	childStatVie.add_theme_color_override("font_color", Color(0, 0, 0))
 	gui_txt_stat_vie.offset.x = 570
-	gui_txt_stat_vie.offset.y = 260
+	gui_txt_stat_vie.offset.y = 253
 	
 	gui_txt_stat_mana = GuiTextUi.instantiate()
 	add_child(gui_txt_stat_mana)
@@ -1091,7 +1094,7 @@ func _maj_stat_hero():
 	childStatMana.text = "Mana : " + str(DataSave.hero.mana + DataSave.addStatMana) + "/" + str(DataSave.hero.manaMax + DataSave.addStatMana)
 	childStatMana.add_theme_color_override("font_color", Color(0, 0, 0))
 	gui_txt_stat_mana.offset.x = 570
-	gui_txt_stat_mana.offset.y = 280
+	gui_txt_stat_mana.offset.y = 271
 	
 	gui_txt_stat_puissance = GuiTextUi.instantiate()
 	add_child(gui_txt_stat_puissance)
@@ -1099,7 +1102,7 @@ func _maj_stat_hero():
 	childStatPuissance.text = "Puissance : " + str(DataSave.hero.puissance + DataSave.addStatPuissance)
 	childStatPuissance.add_theme_color_override("font_color", Color(0, 0, 0))
 	gui_txt_stat_puissance.offset.x = 570
-	gui_txt_stat_puissance.offset.y = 300
+	gui_txt_stat_puissance.offset.y = 288
 	
 	gui_txt_stat_endurance = GuiTextUi.instantiate()
 	add_child(gui_txt_stat_endurance)
@@ -1107,7 +1110,7 @@ func _maj_stat_hero():
 	childStatEndurance.text = "Endurance : " + str(DataSave.hero.endurance + DataSave.addStatEndurance)
 	childStatEndurance.add_theme_color_override("font_color", Color(0, 0, 0))
 	gui_txt_stat_endurance.offset.x = 570
-	gui_txt_stat_endurance.offset.y = 320
+	gui_txt_stat_endurance.offset.y = 307
 	
 	gui_txt_stat_attaque = GuiTextUi.instantiate()
 	add_child(gui_txt_stat_attaque)
@@ -1115,7 +1118,7 @@ func _maj_stat_hero():
 	childStatAttaque.text = "Attaque : " + str(DataSave.hero.attaque + DataSave.addStatAttaque)
 	childStatAttaque.add_theme_color_override("font_color", Color(0, 0, 0))
 	gui_txt_stat_attaque.offset.x = 570
-	gui_txt_stat_attaque.offset.y = 340
+	gui_txt_stat_attaque.offset.y = 324
 	
 	gui_txt_stat_defense = GuiTextUi.instantiate()
 	add_child(gui_txt_stat_defense)
@@ -1123,7 +1126,31 @@ func _maj_stat_hero():
 	childStatDefense.text = "Defense : " + str(DataSave.hero.defense + DataSave.addStatDefense)
 	childStatDefense.add_theme_color_override("font_color", Color(0, 0, 0))
 	gui_txt_stat_defense.offset.x = 570#nodeParent.offset.x + 570
-	gui_txt_stat_defense.offset.y = 360
+	gui_txt_stat_defense.offset.y = 342
+	
+	gui_txt_stat_lvl = GuiTextUi.instantiate()
+	add_child(gui_txt_stat_lvl)
+	var childStatLvl = gui_txt_stat_lvl.get_node("labelGuiTextFenetre")
+	childStatLvl.text = "Lv : " + str(DataSave.hero.level)
+	childStatLvl.add_theme_color_override("font_color", Color(0, 0, 0))
+	gui_txt_stat_lvl.offset.x = 570#nodeParent.offset.x + 570
+	gui_txt_stat_lvl.offset.y = 363
+	
+	gui_txt_stat_xp = GuiTextUi.instantiate()
+	add_child(gui_txt_stat_xp)
+	var childStatXp = gui_txt_stat_xp.get_node("labelGuiTextFenetre")
+	childStatXp.text = "XP : " + str(DataSave.hero.xp)
+	childStatXp.add_theme_color_override("font_color", Color(0, 0, 0))
+	gui_txt_stat_xp.offset.x = 625#nodeParent.offset.x + 570
+	gui_txt_stat_xp.offset.y = 363
+	
+	gui_txt_stat_xpMax = GuiTextUi.instantiate()
+	add_child(gui_txt_stat_xpMax)
+	var childStatXpMax = gui_txt_stat_xpMax.get_node("labelGuiTextFenetre")
+	childStatXpMax.text = " / " + str(DataSave.hero.xpMax)
+	childStatXpMax.add_theme_color_override("font_color", Color(0, 0, 0))
+	gui_txt_stat_xpMax.offset.x = 665#nodeParent.offset.x + 570
+	gui_txt_stat_xpMax.offset.y = 363
 	
 	print("je suis appelé je m'appelle func majStatsHero !!!",nodeParent.offset.y)
 
