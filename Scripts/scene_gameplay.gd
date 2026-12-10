@@ -350,12 +350,23 @@ func _process(delta: float) -> void:
 			e.b_death = true
 			if e.b_bool_death == true:
 				DataSave.hero.xp += e.nb_gain_xp
+				DataSave.hero.gold += randi_range(25, 80)
 				lst_ennemy.remove_at(i)
 				e.queue_free() 
 	
 	if DataSave.hero.xp >= DataSave.hero.xpMax:
 		DataSave.hero.xp = 0
 		DataSave.hero.level += 1
+		DataSave.hero.xpMax += 5
+		DataSave.hero.vieMax += randi_range(0, 15)
+		DataSave.hero.manaMax += randi_range(0, 10)
+		DataSave.hero.attaque += randi_range(0, 3)
+		DataSave.hero.defense += randi_range(0, 3)
+		DataSave.hero.puissance += randi_range(0, 3)
+		DataSave.hero.regene_endurance += randi_range(0, 1)
+		DataSave.hero.enduranceMax += randi_range(0, 1)
+		DataSave.hero.vie = DataSave.hero.vieMax
+		DataSave.hero.mana = DataSave.hero.manaMax
 		print("level up !")
 		#Je laisse comme ça pour le moment mais faudra l'améliorer
 	
